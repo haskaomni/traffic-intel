@@ -19,7 +19,7 @@ traffic-intel/
 │   └── products.json          # 产品注册表：榜单数据 + 报告索引
 └── agent/
     ├── prompt.md              # 智能体任务书（调研方法 + 写入规范）
-    ├── run.sh                 # 每日入口：抓榜 → kimi 无头 → 校验 → push
+    ├── run.sh                 # 每日入口：抓榜 → pi 无头 → 校验 → push
     ├── fetch_boards.py        # traffic.cv 榜单抓取（自动回退最新非空月份）
     ├── build_index.py         # products.json → docs/products/index.md 总览
     ├── diff_notify.py         # 新增报告 → Telegram 通知文案
@@ -31,7 +31,7 @@ traffic-intel/
 
 1. `fetch_boards.py` 抓取当月 traffic 榜 new / trending 两页（免费层每榜可见
    12 条），新域名追加到 `data/products.json`（`report=null` 进入待调研队列）。
-2. `run.sh` 把当天 / 上次日期注入 `agent/prompt.md`，以 `kimi -p` 无头模式执行：
+2. `run.sh` 把当天 / 上次日期注入 `agent/prompt.md`，以 `pi -p` 无头模式执行：
    智能体对待调研产品逐个 FetchURL 官网 + WebSearch 检索，
    写 `docs/products/<domain-slug>.md` 报告并回填注册表（每次最多 8 个）。
 3. 质量闸：JSON 结构校验 + 报告文件存在性检查，失败则中断不推送。
