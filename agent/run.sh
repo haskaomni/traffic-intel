@@ -1,9 +1,9 @@
 #!/bin/bash
-# traffic-intel 每日情报更新：抓榜单 → kimi 无头调研 → 校验 → 总览重建 → push（Actions 自动部署）
+# traffic-intel 每日情报更新：抓榜单 → pi 无头调研 → 校验 → 总览重建 → push（Actions 自动部署）
 # crontab 示例：
 #   23 6 * * * /usr/bin/flock -n /tmp/traffic-intel.lock /home/deploy/github/k3-test/traffic-intel/agent/run.sh >> /home/deploy/github/k3-test/traffic-intel/agent/update.log 2>&1
 set -e
-export PATH="/root/.kimi-code/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+export PATH="/root/.pi/agent/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 cd "$(dirname "$(readlink -f "$0")")/.."   # 项目根 traffic-intel/
 
 TODAY=$(date +%F)
@@ -19,9 +19,9 @@ cp data/products.json "$SNAP"/ 2>/dev/null || true
 # 1. 抓取 traffic.cv 最新榜单，登记新域名
 python3 agent/fetch_boards.py
 
-# 2. 组装 prompt 并调用 kimi 无头模式（默认 auto 权限，工具自动批准）
+# 2. 组装 prompt 并调用 pi 无头模式（默认 auto 权限，工具自动批准）
 PROMPT=$(sed -e "s/{{TODAY}}/$TODAY/g" -e "s/{{LAST_RUN}}/$LAST_RUN/g" agent/prompt.md)
-kimi -p "$PROMPT"
+pi -p "$PROMPT"
 
 # 3. 质量闸：JSON 可解析 + 声称有报告的条目文件确实存在
 python3 - <<'EOF'
